@@ -34,4 +34,5 @@ Rozmawiamy po polsku.
 - Dziennik: każde `Print` zaczyna się od `SrvTs()` — data i godzina serwera.
 - W środowisku Claude nie ma kompilatora MQL5: kodu nie da się skompilować, trzeba to zaznaczać.
 - Symulator siatki: `ANALIZA/lt_sim.py` (US100 H1, dane z repo Grid-Trader-Piramid-na-Git albo `LT_DANE`), przegląd
-  szerokości `ANALIZA/lt_szerokosc.py`, raport `ANALIZA/RAPORT_US100_v02_SZEROKOSC_SIATKI.md` (krok 2–2,5 %, głęb. 40 %).
+  szerokości `ANALIZA/lt_szerokosc.py`, raport `ANALIZA/RAPORT_US100_v02_SZEROKOSC_SIATKI.md` (krok 2–2,5 %, głęb. 40 %);
+  % ryzyka na poziom do spadku 45 %: `ANALIZA/lt_ryzyko45.py`, `ANALIZA/RAPORT_US100_v04_RYZYKO_DO_45.md` (2 % na poziom).

@@ -97,18 +97,30 @@ def spread(px):
 
 
 def sim(step, depth=40.0, hedge=False, ema_block=False, start="2010-09-01", end="9999",
-        lot=1.0, lev=20.0, tp_up=1):
+        lot=1.0, lev=20.0, tp_up=1, risk_pct=None, risk_dd=45.0, cap0=0.0, equal_lot=False):
     """hedge: hedge EMA + blokada w rezimie; ema_block: sam filtr EMA (bez hedga)."""
     t, o, h, l, c = H
     n_lv = int(math.ceil(depth / step - 1e-9))
     peak = 0.0
     pos = {}              # poziom -> [wejscie, loty]
     armed = set()         # poziomy ze zleceniem Buy Limit
-    bal = 0.0; tp_cnt = 0
+    bal = cap0; tp_cnt = 0; maxdd_pct = 0.0; maxdd_pct_t = ""
     hl = 0.0; hent = 0.0; hreal = 0.0
     up = True; cu = 0; cd = 0; ma = 0.0; dlast = -1; ready = False
     intra_off = False; intra_day = -1
-    eq_peak = 0.0; maxdd = 0.0; maxdd_t = ""
+    eq_peak = cap0; maxdd = 0.0; maxdd_t = ""
+
+    def lot_for(i, lv):
+        # LOT_RISK: ryzyko poziomu = risk_pct % kapitalu (balans) do spadku risk_dd % od szczytu
+        if risk_pct is None:
+            return lot
+        if equal_lot:
+            # ten sam lot na kazdym poziomie, lacznie n_lv x risk_pct % do spadku risk_dd %
+            per = sum(lv[j] - max(peak * (1 - risk_dd / 100.0), 0) for j in range(1, n_lv + 1))
+            return max(bal, 0.0) * risk_pct * n_lv / 100.0 / per
+        e = lv[i]; d = peak * (1 - risk_dd / 100.0)
+        if d >= e: d = e * (1 - risk_dd / 100.0)
+        return max(bal, 0.0) * risk_pct / 100.0 / (e - d)
     max_lots = 0.0; max_margin = 0.0; max_pos = 0
     hist = []; roll_cost = 0.0; cur_day = None; first = None
     use_reg = hedge or ema_block
@@ -230,11 +242,11 @@ def sim(step, depth=40.0, hedge=False, ema_block=False, start="2010-09-01", end=
                     continue
                 for i in range(1, n_lv + 1):
                     if i not in pos and i in armed and ask <= lv[i] + 1e-9:
-                        pos[i] = [min(lv[i], ask) if gap else lv[i], lot]
+                        pos[i] = [min(lv[i], ask) if gap else lv[i], lot_for(i, lv)]
                         armed.discard(i)
                 z = int(math.floor((peak - ask) / stp + 1e-9))
                 if 1 <= z <= n_lv and z not in pos:
-                    pos[z] = [ask, lot]                    # Pending_FillCurrent
+                    pos[z] = [ask, lot_for(z, lv)]                    # Pending_FillCurrent
                 for i in range(1, n_lv + 1):
                     if i not in pos and lv[i] < ask:
                         armed.add(i)
@@ -251,12 +263,14 @@ def sim(step, depth=40.0, hedge=False, ema_block=False, start="2010-09-01", end=
             if eq > eq_peak: eq_peak = eq
             if eq_peak - eq > maxdd:
                 maxdd = eq_peak - eq; maxdd_t = ts[:10]
+            if eq_peak > 0 and (eq_peak - eq) / eq_peak * 100 > maxdd_pct:
+                maxdd_pct = (eq_peak - eq) / eq_peak * 100; maxdd_pct_t = ts[:10]
     last = k - 1 if ts >= end else k
     hist.append((cur_day, bal + float_at(c[last])))
     yrs = (dt.datetime.fromisoformat(t[last]) - dt.datetime.fromisoformat(first)).days / 365.25
     eq_end = bal + float_at(c[last])
     return dict(step=step, depth=depth, n=n_lv, profit=eq_end, per_year=eq_end / yrs, yrs=yrs,
-                maxdd=maxdd, maxdd_t=maxdd_t, tp_per_year=tp_cnt / yrs, tp=tp_cnt,
+                maxdd=maxdd, maxdd_t=maxdd_t, maxdd_pct=maxdd_pct, maxdd_pct_t=maxdd_pct_t, eq_end=eq_end, first=first, tp_per_year=tp_cnt / yrs, tp=tp_cnt,
                 roll=roll_cost, hedge=hreal, max_lots=max_lots, max_pos=max_pos,
                 max_margin=max_margin, open_end=len(pos), peak=peak, hist=hist)
 
