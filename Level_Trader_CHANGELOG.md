@@ -11,6 +11,17 @@ TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż 
 
 ---
 
+### v07 (2026-12-08)
+
+- **Zmiana timeframe’u wykresu nie przestawia zleceń.** MT5 woła `OnDeinit` / `OnInit` także przy zmianie TF lub
+  symbolu wykresu (REASON_CHARTCHANGE) — v06 usuwał wtedy wszystkie zlecenia i stawiał nowe. Teraz w `OnInit` EA
+  porównuje podpis inputów siatki (`GridInputsSig`: źródło szczytu, TF / świece / cena ręczna, przesuwanie za
+  szczytem, tryb i wielkość kroku, liczba poziomów, TP, `High_RegridPct`) z zapisanym w zmiennej terminala
+  `LT<magic>_GSIG`. Zlecenia od nowa tylko, gdy podpis się zmienił albo szczyt siatki się przesunął; zmiana TF,
+  restart terminala i zmiana innych inputów zostawiają zlecenia, które stoją na cenie i TP bieżącej siatki
+  (`ScanLevels` jak dotąd usuwa tylko niezgodne, a zmiana lota przestawia pojedyncze zlecenie).
+- Nie kompilowane (brak kompilatora MQL5 w środowisku Claude).
+
 ### v06 (2026-12-08)
 
 - **Przeliczenie siatki = nowe zlecenia.** Po każdym przeliczeniu siatki (start EA, zmiana inputów, przesunięcie
