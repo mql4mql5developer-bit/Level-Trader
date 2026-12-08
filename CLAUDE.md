@@ -5,7 +5,7 @@ Rozmawiamy po polsku.
 ## Wersjonowanie
 
 - Każda zmiana eksperta to nowa wersja w nowym pliku: `Level_Trader_vNN.mq5` (kopia poprzedniej wersji + zmiany).
-  Starych plików nie nadpisujemy. Ostatnia wersja: **v03**.
+  Starych plików nie nadpisujemy. Ostatnia wersja: **v04**.
 - Historia zmian tylko w `Level_Trader_CHANGELOG.md` (wpis `### vNN`), **nie w komentarzach kodu**. W nagłówku pliku
   `.mq5` jest ogólny opis działania eksperta („JAK DZIAŁA EKSPERT”) — aktualizować go, gdy zmienia się działanie.
 - `#property` (jak Grid Trader): `copyright "https://www.mql5.com/en/users/investingtrek"`,

@@ -11,6 +11,16 @@ TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż 
 
 ---
 
+### v04 (2026-12-08)
+
+- **Poprawka rozcinania kolumn w tabelach paneli** (np. „Ryz yko” / „187 .66” w tabeli POZIOMY): wiersz dłuższy niż
+  60 znaków jest rysowany kilkoma etykietami (OBJ_LABEL ucina po 63 znakach). Pozycja kolejnego kawałka była liczona
+  z `TextGetSize` × korekta DPI kalibrowana na tytule w Arial Bold, co dla Consolas rozjeżdżało się o kilka pikseli —
+  kawałek po 60. znaku stał z przerwą. Teraz kawałek k stoi na x + k × 60 × szerokość znaku, a szerokość znaku
+  czcionki paneli jest mierzona z `OBJPROP_XSIZE` narysowanego pełnego kawałka (`g_lblCharW`; do pierwszego pomiaru
+  `TextGetSize` × korekta). Czcionka proporcjonalna (Arial Bold) — jak dotąd.
+- Nie kompilowane (brak kompilatora MQL5 w środowisku Claude).
+
 ### v03 (2026-12-08)
 
 - **Sekcja „Kapitał dla EA” na górze okna inputów** (jak Wave Trader): `Capital_Pct` — jaki % kapitału konta
