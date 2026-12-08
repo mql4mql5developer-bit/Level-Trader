@@ -11,6 +11,16 @@ TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż 
 
 ---
 
+### v08 (2026-12-08)
+
+- **Zdjęcie EA z wykresu usuwa zlecenia oczekujące** (`DeleteOrdersOnRemove` = true, domyślnie) przy każdym
+  sposobie zdjęcia: usunięcie z listy ekspertów (REASON_REMOVE), zamknięcie wykresu (REASON_CHARTCLOSE), wczytanie
+  szablonu (REASON_TEMPLATE) — dotąd tylko REASON_REMOVE. Zmiana TF, inputów i zamknięcie terminala zlecenia zostawiają.
+- Gdy usunięcie się nie uda (handel algorytmiczny wyłączony, błąd serwera), EA podaje w dzienniku i w Alercie, ile
+  zleceń zostało do usunięcia ręcznie (`CountEAPending`).
+- Przy zdjęciu EA usuwana jest też zmienna podpisu siatki `LT<magic>_GSIG`.
+- Nie kompilowane (brak kompilatora MQL5 w środowisku Claude).
+
 ### v07 (2026-12-08)
 
 - **Zmiana timeframe’u wykresu nie przestawia zleceń.** MT5 woła `OnDeinit` / `OnInit` także przy zmianie TF lub
