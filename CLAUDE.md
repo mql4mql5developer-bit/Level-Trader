@@ -31,3 +31,5 @@ Rozmawiamy po polsku.
   Trader), RYNEK / HEDGE.
 - Dziennik: każde `Print` zaczyna się od `SrvTs()` — data i godzina serwera.
 - W środowisku Claude nie ma kompilatora MQL5: kodu nie da się skompilować, trzeba to zaznaczać.
+- Symulator siatki: `ANALIZA/lt_sim.py` (US100 H1, dane z repo Grid-Trader-Piramid-na-Git albo `LT_DANE`), przegląd
+  szerokości `ANALIZA/lt_szerokosc.py`, raport `ANALIZA/RAPORT_US100_v02_SZEROKOSC_SIATKI.md` (krok 2–2,5 %, głęb. 40 %).
