@@ -5,7 +5,7 @@ Rozmawiamy po polsku.
 ## Wersjonowanie
 
 - Każda zmiana eksperta to nowa wersja w nowym pliku: `Level_Trader_vNN.mq5` (kopia poprzedniej wersji + zmiany).
-  Starych plików nie nadpisujemy. Ostatnia wersja: **v01**.
+  Starych plików nie nadpisujemy. Ostatnia wersja: **v02**.
 - Historia zmian tylko w `Level_Trader_CHANGELOG.md` (wpis `### vNN`), **nie w komentarzach kodu**. W nagłówku pliku
   `.mq5` jest ogólny opis działania eksperta („JAK DZIAŁA EKSPERT”) — aktualizować go, gdy zmienia się działanie.
 - `#property` (jak Grid Trader): `copyright "https://www.mql5.com/en/users/investingtrek"`,
@@ -27,6 +27,7 @@ Rozmawiamy po polsku.
   restarcie czyta ` L<n>` — nie zmieniać tego znacznika. Obiekty: panele `LT1_`–`LT3_`, linie `LT<magic>_LN_`,
   zmienne paneli `LT<magic>_LT<n>_…`.
 - Panele (wzór Grid Trader): USTAWIENIA, POZYCJE (tabela poziomów z ryzykiem poziomu i narastającym, ryzyko portfela,
-  hedge, PO ZDJĘCIU HEDGA), RYNEK / HEDGE.
+  hedge, PO ZDJĘCIU HEDGA; od v02 wykres krzywej kapitału EA na tle ceny — `BuildEquityRows`, `EqRender`, jak Grid
+  Trader), RYNEK / HEDGE.
 - Dziennik: każde `Print` zaczyna się od `SrvTs()` — data i godzina serwera.
 - W środowisku Claude nie ma kompilatora MQL5: kodu nie da się skompilować, trzeba to zaznaczać.

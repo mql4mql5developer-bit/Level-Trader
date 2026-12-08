@@ -1,6 +1,6 @@
 # Level Trader — historia zmian
 
-Expert Advisor dla MetaTrader 5 (MQL5), plik `Level_Trader_vNN.mq5`. Jedyna zależność: `<Trade\Trade.mqh>`.
+Expert Advisor dla MetaTrader 5 (MQL5), plik `Level_Trader_vNN.mq5`. Zależności: `<Trade\Trade.mqh>` i od v02 `<Canvas\Canvas.mqh>`.
 
 ## Opis strategii
 
@@ -10,6 +10,18 @@ Każda pozycja ma od razu Take Profit na poziomie wyżej; najwyższy poziom — 
 TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż spadek ceny do poziomu nie ma.
 
 ---
+
+### v02 (2026-12-08)
+
+- **Wykres krzywej kapitału w panelu POZYCJE** (port z Grid Trader v77, sekcja „KRZYWA KAPITAŁU” pod WYNIKIEM):
+  kapitał EA (balans bez wyniku EA + skumulowany wynik transakcji longów i hedga, koszty, ostatni punkt z otwartymi
+  pozycjami) i cena instrumentu, oba w % od początku zakresu; oś % po lewej, kwoty kapitału i ceny po prawej.
+  Przyciski zakresu Całość / 2 lata / 1 rok / Od 1.01 / 6 mies. i Ukryj / Pokaż w nagłówku sekcji (stan zapamiętany
+  w zmiennych `LT<magic>_LT2_R` / `_H`). Obraz `CCanvas` (zasób `LTEQ<magic>`), przycinany przy przewijaniu panelu;
+  panel z wykresem ma min. 460 px szerokości. W testerze bez wizualizacji wykres nie jest liczony.
+- Nowe inputy (sekcja paneli): `EqChart_Show`, `EqChart_HeightPx`, `EqChart_CapColor`, `EqChart_IdxColor`.
+- Nowa zależność: `<Canvas\Canvas.mqh>`. Mechanika handlu bez zmian.
+- Nieskompilowane (w środowisku Claude nie ma kompilatora MQL5).
 
 ### v01 (2026-12-08)
 
