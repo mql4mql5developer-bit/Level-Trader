@@ -11,6 +11,15 @@ TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż 
 
 ---
 
+### v05 (2026-12-08)
+
+- **Poprawka: zmiana inputów siatki bez przeładowania EA.** Przy zmianie inputów (REASON_PARAMETERS) MT5 woła tylko
+  `OnDeinit` / `OnInit`, a zmienne globalne zostają z poprzedniego startu. `UpdatePeak(true)` przebudowywał siatkę
+  tylko przy zmianie szczytu albo `g_levelCount == 0`, więc nowa `Level_Count` (a także krok, tryb kroku i loty
+  z mnożników) nie działała: panel pokazywał starą liczbę poziomów z dopiskiem „z N — reszta poniżej zera”.
+  `OnInit` zeruje teraz `g_levelCount` i `g_peakBar` przed wyznaczeniem szczytu — siatka liczona od nowa z inputów.
+- Nie kompilowane (brak kompilatora MQL5 w środowisku Claude).
+
 ### v04 (2026-12-08)
 
 - **Poprawka rozcinania kolumn w tabelach paneli** (np. „Ryz yko” / „187 .66” w tabeli POZIOMY): wiersz dłuższy niż
