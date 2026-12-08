@@ -11,6 +11,20 @@ TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż 
 
 ---
 
+### v06 (2026-12-08)
+
+- **Przeliczenie siatki = nowe zlecenia.** Po każdym przeliczeniu siatki (start EA, zmiana inputów, przesunięcie
+  szczytu) EA usuwa wszystkie swoje zlecenia Buy Limit (`DeleteAllPending`, flaga `g_regrid`) i w tym samym ticku
+  stawia nowe na nowych poziomach (z aktualnym lotem i TP). Dziennik: „SIATKA przeliczona … usunięto N starych zleceń”.
+- **Próg automatycznego przeliczenia** `High_RegridPct` (domyślnie 1 %): siatka idzie za nowym szczytem dopiero,
+  gdy przebije on szczyt siatki o co najmniej x % (niższy szczyt — też o x % i tylko bez otwartych longów); 0 = każda
+  zmiana jak dotąd. Szczyt dalej sprawdzany raz na świecę H1. Panel USTAWIENIA: wiersz „Przeliczenie siatki”
+  z ceną progu.
+- **Nowe ustawienia domyślne**: stały lot `StartLots` 0.001, `Level_Count` 10, `Level_StepPct` 2.5 (głębokość
+  25 %), ryzyko liczone do spadku zadanego `Risk_DropMode = RDROP_SET`, `Risk_DropPct` 45.
+- Otwarte pozycje zachowują TP nadany przy wejściu (EA nie modyfikuje TP pozycji przy przeliczeniu siatki).
+- Nie kompilowane (brak kompilatora MQL5 w środowisku Claude).
+
 ### v05 (2026-12-08)
 
 - **Poprawka: zmiana inputów siatki bez przeładowania EA.** Przy zmianie inputów (REASON_PARAMETERS) MT5 woła tylko
