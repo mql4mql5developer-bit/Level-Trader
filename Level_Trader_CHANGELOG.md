@@ -11,6 +11,21 @@ TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż 
 
 ---
 
+### v09 (2026-12-08)
+
+- **Kupno rynkowe poziomu tylko po spadku** — nowy input `Market_OnDropOnly` (domyślnie true). Kupno rynkowe
+  wolnego poziomu tuż nad ceną (`Pending_FillCurrent` albo `Entry_Mode = ENTRY_MARKET`) jest dozwolone tylko, gdy
+  cena zeszła do strefy z góry (strefa głębsza niż przy poprzednim sprawdzeniu), raz po starcie / przeliczeniu siatki
+  i raz po zdjęciu blokady (filtr, hedge, czas, spread). Wzrost do wyższej strefy zamyka okno, więc przy wzroście
+  przez puste poziomy EA ich nie dokupuje — dostaną Buy Limit, gdy cena będzie nad nimi, i aktywują się po spadku.
+  Stan: `g_lastZone`, `g_mktOK`, `g_wasBlocked` (zerowane w `OnInit` i po przeliczeniu siatki). false = jak v08.
+- Panel USTAWIENIA: „+ kupno rynkowe poziomu nad ceną (po spadku)”.
+- Symulacja `ANALIZA/lt_fill.py` (US100 H1 2010–2026, krok 2,5 %, 10 poziomów, stały lot, próg szczytu 1 %):
+  kupna rynkowe są rzadkie (bez hedga 5 w 16 lat przy „zawsze”, 1 przy „po spadku”; z hedgem 8 / 3) — zysk, MaxDD
+  i P/DD praktycznie bez zmian (bez hedga 6132 / 6118 / 6113 pkt rocznie przy zawsze / po spadku / wyłączone,
+  P/DD 2,69 we wszystkich; z hedgem P/DD 3,17 / 3,10 / 3,36). Opcja porządkuje zachowanie, nie zmienia wyniku.
+- Nie kompilowane (brak kompilatora MQL5 w środowisku Claude).
+
 ### v08 (2026-12-08)
 
 - **Zdjęcie EA z wykresu usuwa zlecenia oczekujące** (`DeleteOrdersOnRemove` = true, domyślnie) przy każdym
