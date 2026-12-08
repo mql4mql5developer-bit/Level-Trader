@@ -1,0 +1,32 @@
+# CLAUDE.md — Level Trader
+
+Rozmawiamy po polsku.
+
+## Wersjonowanie
+
+- Każda zmiana eksperta to nowa wersja w nowym pliku: `Level_Trader_vNN.mq5` (kopia poprzedniej wersji + zmiany).
+  Starych plików nie nadpisujemy. Ostatnia wersja: **v01**.
+- Historia zmian tylko w `Level_Trader_CHANGELOG.md` (wpis `### vNN`), **nie w komentarzach kodu**. W nagłówku pliku
+  `.mq5` jest ogólny opis działania eksperta („JAK DZIAŁA EKSPERT”) — aktualizować go, gdy zmienia się działanie.
+- `#property` (jak Grid Trader): `copyright "https://www.mql5.com/en/users/investingtrek"`,
+  `link "https://www.mql5.com/en/users/investingtrek/seller"`, `version "1.0"`, `icon "InvestingTrek.ico"`
+  (plik `.ico` w katalogu głównym repo, musi leżeć obok `.mq5` przy kompilacji). `#property description` bez numeru
+  wersji roboczej.
+
+## Ekspert
+
+- Siatka poziomów kupna od szczytu (cała historia / N świec / ręcznie) co `Level_StepPct` % ceny szczytu albo
+  `Level_StepPoints` punktów, `Level_Count` poziomów. Jedynym wyzwalaczem jest spadek ceny do poziomu:
+  Buy Limit (`ENTRY_PENDING`) albo kupno rynkowe (`ENTRY_MARKET`). TP = poziom wyżej (`TP_LevelsUp`), najwyższy = szczyt.
+  Po TP poziom wraca do gry. Jedna pozycja na poziom. Konto musi być typu hedging.
+- Filtry i hedge przeniesione z Grid Trader TMS Piramidowanie v77 (repo Grid-Trader-Piramid-na-Git): reżim EMA
+  (`EmaFilter_*`, wspólny z hedgem), SuperTrend filtra (`ST_Filter_*`, domyślnie D1), hedge tylko w trybie EMA
+  (`Hedge_*`, bez SuperTrenda hedga), blokada po ręcznym zamknięciu — zmienna globalna `LT<magic>_HLOCK`.
+- Ryzyko bez SL: do historycznego obsunięcia × 1,1 albo zadanego (`Risk_DropMode`, `RiskDropPct()`), jak Grid Trader v70.
+- Komentarze zleceń i pozycji: `LT L<poziom> M<Magic>`, hedge `LT Hedge EMA<okres> M<Hedge_Magic>`. Odbudowa po
+  restarcie czyta ` L<n>` — nie zmieniać tego znacznika. Obiekty: panele `LT1_`–`LT3_`, linie `LT<magic>_LN_`,
+  zmienne paneli `LT<magic>_LT<n>_…`.
+- Panele (wzór Grid Trader): USTAWIENIA, POZYCJE (tabela poziomów z ryzykiem poziomu i narastającym, ryzyko portfela,
+  hedge, PO ZDJĘCIU HEDGA), RYNEK / HEDGE.
+- Dziennik: każde `Print` zaczyna się od `SrvTs()` — data i godzina serwera.
+- W środowisku Claude nie ma kompilatora MQL5: kodu nie da się skompilować, trzeba to zaznaczać.

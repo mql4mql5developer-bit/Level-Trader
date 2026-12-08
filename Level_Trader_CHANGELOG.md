@@ -1,0 +1,51 @@
+# Level Trader — historia zmian
+
+Expert Advisor dla MetaTrader 5 (MQL5), plik `Level_Trader_vNN.mq5`. Jedyna zależność: `<Trade\Trade.mqh>`.
+
+## Opis strategii
+
+EA rozstawia od szczytu siatkę poziomów kupna w równych odstępach (% ceny szczytu albo punkty). Na każdym wolnym
+poziomie pod ceną stoi zlecenie Buy Limit (albo EA kupuje rynkowo, gdy cena dojdzie do poziomu — bez zleceń).
+Każda pozycja ma od razu Take Profit na poziomie wyżej; najwyższy poziom — na szczycie. Gdy pozycja sprzeda się na
+TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż spadek ceny do poziomu nie ma.
+
+---
+
+### v01 (2026-12-08)
+
+Pierwsza wersja.
+
+- **Siatka:** szczyt z całej historii (D1 / W1 / MN1 — ten TF, który ma najdłuższą historię), z N świec wybranego TF
+  albo wpisany ręcznie (`High_Mode`). Poziom i = szczyt − i × krok; krok `Level_StepPct` % ceny szczytu albo
+  `Level_StepPoints` punktów; `Level_Count` poziomów (do 500). Szczyt liczony raz na świecę H1: wyższy przesuwa siatkę
+  w górę (`High_FollowNewHigh`), niższy tylko bez otwartych longów (poziomy pozycji muszą zgadzać się z siatką).
+- **Wejście (`Entry_Mode`):** zlecenia Buy Limit na wolnych poziomach pod ceną (`Pending_Ahead` — na ilu najbliższych,
+  0 = wszystkich; `Pending_FillCurrent` — wolny poziom, pod którym już stoi cena, kupowany rynkowo) albo kupno rynkowe,
+  gdy Ask stoi w przedziale (poziom i+1, poziom i] przy wolnym poziomie i. Jedna pozycja na poziom; zlecenie z nieaktualną
+  ceną, TP albo lotem jest usuwane i stawiane od nowa.
+- **Wyjście:** TP na poziomie `TP_LevelsUp` wyżej (domyślnie 1), górne poziomy — na szczycie.
+- **Wolumen (`Lot_Mode`):** lot standardowy × mnożnik poziomu (`Lot_Multipliers` — lista po przecinku, ostatni
+  powtarzany; `Lot_GrowthPct` — wzrost mnożnika o x % na poziom) albo lot z % ryzyka kapitału EA do poziomu obsunięcia
+  (`Risk_PercentPerLevel` × mnożnik), `Risk_MaxLots`, `Risk_AllowMinLot`.
+- **Ryzyko:** kapitał EA = balans / equity × `Risk_CapitalPct`; poziom ryzyka bez SL = historyczne obsunięcie × 1,1
+  albo zadane `Risk_DropPct` (`Risk_DropMode`, jak Grid Trader v70), liczone od najwyższego z: szczyt siatki, Ask,
+  najwyższe wejście longa (poziomy pod tym dnem — od wejścia). Opcjonalny limit łącznego ryzyka
+  (`Risk_UseTotalLimit`, `Risk_MaxTotalPct`): otwarte ryzyko + ryzyko kolejnych poziomów od najbliższego w dół —
+  poziom, który się nie mieści, i wszystkie niżej czekają.
+- **Filtry (z Grid Trader v77):** reżim EMA (`EmaFilter_*`: EMA250 LOW D1, próg górny +2 %, potwierdzenia świec,
+  próg awaryjny intrabar, odtwarzanie stanu z historii), SuperTrend filtra (`ST_Filter_*`, domyślnie D1 10 × 3,5),
+  okno czasu i spread. EMA, ST i hedge blokują nowe wejścia; zlecenia oczekujące są wtedy usuwane albo zostają
+  (`Blocked_Orders`). Czas i spread tylko wstrzymują nowe wejścia.
+- **Hedge na EMA (z Grid Trader v77, tryb „tylko EMA”):** SELL `Hedge_Ratio` × longi w reżimie spadkowym albo na luce,
+  rebalans za longami (TP zmniejsza hedge), zdjęcie po potwierdzonym powrocie nad próg górny albo intrabar
+  (`Hedge_ExitIntrabar`), powrót po kolejnym zamknięciu pod średnią; blokada po ręcznym zamknięciu (`LT<magic>_HLOCK`,
+  przetrwa restart), `Hedge_BlockLongs`, `Hedge_AutoExit`.
+- **Panele (wzór Grid Trader):** USTAWIENIA (instrument, siatka, wielkość pozycji, ryzyko, filtry, stan wejść),
+  POZYCJE (wynik z historii — TP / inne / otwarte / hedge; tabela poziomów: cena, TP, lot, stan POZ / ZLEC, wynik,
+  ryzyko poziomu do poziomu ryzyka, narastająco i % kapitału, przy hedgu kolumna „Do hdg”; znaczniki Ask i poziomu
+  ryzyka w tabeli; RYZYKO PORTFELA: hist. obsunięcie i poziom ryzyka, ryzyko otwarte i pełnej siatki — oba także do
+  hist. DD, limit, depozyt pełnej siatki na dnie, potrzebna gotówka, zapas; wiersz hedga i sekcja PO ZDJĘCIU HEDGA),
+  RYNEK / HEDGE (cena wobec siatki, reżim EMA, SuperTrend, hedge). Przeciągane, zwijane, przewijane, pozycja
+  zapamiętana. Linie poziomów na wykresie (wolny / zlecenie / pozycja), szczyt i poziom ryzyka.
+- Wymaga konta hedging (OnInit kończy się błędem na netting). `DeleteOrdersOnRemove` — usunięcie zleceń przy zdjęciu EA.
+- Nieskompilowane (w środowisku Claude nie ma kompilatora MQL5).
