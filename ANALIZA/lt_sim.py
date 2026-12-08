@@ -128,6 +128,7 @@ def sim(step, depth=40.0, hedge=False, ema_block=False, start="2010-09-01", end=
     hist = []; roll_cost = 0.0; cur_day = None; first = None
     use_reg = hedge or ema_block
     last_z = None; mkt_ok = True; was_blk = False; n_mkt = 0
+    max_load = 0.0; max_load_t = ""
 
     def long_lots():
         return sum(p[1] for p in pos.values())
@@ -275,12 +276,17 @@ def sim(step, depth=40.0, hedge=False, ema_block=False, start="2010-09-01", end=
                 maxdd = eq_peak - eq; maxdd_t = ts[:10]
             if eq_peak > 0 and (eq_peak - eq) / eq_peak * 100 > maxdd_pct:
                 maxdd_pct = (eq_peak - eq) / eq_peak * 100; maxdd_pct_t = ts[:10]
+            if eq_peak > 0:
+                # obciazenie konta: obsuniecie od szczytu kapitalu + depozyt otwartych pozycji
+                ld = (eq_peak - eq + (ll + hl) * px / lev) / eq_peak * 100
+                if ld > max_load:
+                    max_load = ld; max_load_t = ts[:10]
     last = k - 1 if ts >= end else k
     hist.append((cur_day, bal + float_at(c[last])))
     yrs = (dt.datetime.fromisoformat(t[last]) - dt.datetime.fromisoformat(first)).days / 365.25
     eq_end = bal + float_at(c[last])
     return dict(step=step, depth=depth, n=n_lv, profit=eq_end, per_year=eq_end / yrs, yrs=yrs,
-                maxdd=maxdd, maxdd_t=maxdd_t, maxdd_pct=maxdd_pct, maxdd_pct_t=maxdd_pct_t, eq_end=eq_end, first=first, tp_per_year=tp_cnt / yrs, tp=tp_cnt, n_mkt=n_mkt,
+                maxdd=maxdd, maxdd_t=maxdd_t, maxdd_pct=maxdd_pct, maxdd_pct_t=maxdd_pct_t, eq_end=eq_end, first=first, tp_per_year=tp_cnt / yrs, tp=tp_cnt, n_mkt=n_mkt, max_load=max_load, max_load_t=max_load_t,
                 roll=roll_cost, hedge=hreal, max_lots=max_lots, max_pos=max_pos,
                 max_margin=max_margin, open_end=len(pos), peak=peak, hist=hist)
 

@@ -44,4 +44,6 @@ Rozmawiamy po polsku.
 - W środowisku Claude nie ma kompilatora MQL5: kodu nie da się skompilować, trzeba to zaznaczać.
 - Symulator siatki: `ANALIZA/lt_sim.py` (US100 H1, dane z repo Grid-Trader-Piramid-na-Git albo `LT_DANE`), przegląd
   szerokości `ANALIZA/lt_szerokosc.py`, raport `ANALIZA/RAPORT_US100_v02_SZEROKOSC_SIATKI.md` (krok 2–2,5 %, głęb. 40 %);
-  % ryzyka na poziom do spadku 45 %: `ANALIZA/lt_ryzyko45.py`, `ANALIZA/RAPORT_US100_v04_RYZYKO_DO_45.md` (2 % na poziom).
+  % ryzyka na poziom do spadku 45 %: `ANALIZA/lt_ryzyko45.py`, `ANALIZA/RAPORT_US100_v04_RYZYKO_DO_45.md` (2 % na poziom);
+  lot z ryzyka i siatka tak, by −45 % = 90 % konta (strata + depozyt): `ANALIZA/lt_obc90.py`,
+  `ANALIZA/RAPORT_US100_v09_OBCIAZENIE_90.md` (2 % × 20 → 3,87 % na poziom przy 1:20).
