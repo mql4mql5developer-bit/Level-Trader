@@ -5,7 +5,7 @@ Rozmawiamy po polsku.
 ## Wersjonowanie
 
 - Każda zmiana eksperta to nowa wersja w nowym pliku: `Level_Trader_vNN.mq5` (kopia poprzedniej wersji + zmiany).
-  Starych plików nie nadpisujemy. Ostatnia wersja: **v02**.
+  Starych plików nie nadpisujemy. Ostatnia wersja: **v03**.
 - Historia zmian tylko w `Level_Trader_CHANGELOG.md` (wpis `### vNN`), **nie w komentarzach kodu**. W nagłówku pliku
   `.mq5` jest ogólny opis działania eksperta („JAK DZIAŁA EKSPERT”) — aktualizować go, gdy zmienia się działanie.
 - `#property` (jak Grid Trader): `copyright "https://www.mql5.com/en/users/investingtrek"`,
@@ -22,6 +22,8 @@ Rozmawiamy po polsku.
 - Filtry i hedge przeniesione z Grid Trader TMS Piramidowanie v77 (repo Grid-Trader-Piramid-na-Git): reżim EMA
   (`EmaFilter_*`, wspólny z hedgem), SuperTrend filtra (`ST_Filter_*`, domyślnie D1), hedge tylko w trybie EMA
   (`Hedge_*`, bez SuperTrenda hedga), blokada po ręcznym zamknięciu — zmienna globalna `LT<magic>_HLOCK`.
+- Kapitał EA (od v03, jak Wave Trader): sekcja inputów „Kapitał dla EA” na górze — `Capital_Pct` (% konta) i
+  `Risk_Base` (balans / equity); `CapPct()`, `RiskCapital()`, też start krzywej kapitału.
 - Ryzyko bez SL: do historycznego obsunięcia × 1,1 albo zadanego (`Risk_DropMode`, `RiskDropPct()`), jak Grid Trader v70.
 - Komentarze zleceń i pozycji: `LT L<poziom> M<Magic>`, hedge `LT Hedge EMA<okres> M<Hedge_Magic>`. Odbudowa po
   restarcie czyta ` L<n>` — nie zmieniać tego znacznika. Obiekty: panele `LT1_`–`LT3_`, linie `LT<magic>_LN_`,

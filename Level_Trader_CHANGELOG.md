@@ -11,6 +11,16 @@ TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż 
 
 ---
 
+### v03 (2026-12-08)
+
+- **Sekcja „Kapitał dla EA” na górze okna inputów** (jak Wave Trader): `Capital_Pct` — jaki % kapitału konta
+  (1..100, liczba całkowita) należy do tego EA, i `Risk_Base` — kapitał konta = balans albo equity (przeniesiony
+  z sekcji „Ryzyko portfela”). Zastępuje `Risk_CapitalPct` z v01–v02 (stare pliki .set trzeba poprawić).
+- Kapitał EA (`CapPct()`, `RiskCapital()`) wyznacza lot z ryzyka, limit łącznego ryzyka, % kapitału w tabeli
+  poziomów, equity EA w panelach i — nowość — **start krzywej kapitału** w panelu POZYCJE (dotąd cały balans konta).
+- `OnInit`: `Capital_Pct` poza 1..100 zatrzymuje EA (`INIT_PARAMETERS_INCORRECT`).
+- Nie kompilowane (brak kompilatora MQL5 w środowisku Claude).
+
 ### v02 (2026-12-08)
 
 - **Wykres krzywej kapitału w panelu POZYCJE** (port z Grid Trader v77, sekcja „KRZYWA KAPITAŁU” pod WYNIKIEM):
