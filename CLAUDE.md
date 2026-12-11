@@ -45,3 +45,6 @@ Rozmawiamy po polsku.
 - Symulator siatki: `ANALIZA/lt_sim.py` (US100 H1, dane z repo Grid-Trader-Piramid-na-Git albo `LT_DANE`), przegląd
   szerokości `ANALIZA/lt_szerokosc.py`, raport `ANALIZA/RAPORT_US100_v02_SZEROKOSC_SIATKI.md` (krok 2–2,5 %, głęb. 40 %);
   % ryzyka na poziom do spadku 45 %: `ANALIZA/lt_ryzyko45.py`, `ANALIZA/RAPORT_US100_v04_RYZYKO_DO_45.md` (2 % na poziom).
+- Wspólne konto z Grid Traderem (2026-12-11): `ANALIZA/lt_gt_wspolne_konto.py` — GT (Bounce na Renko 0,25 % z BES)
+  i LT (krok 2,5 %) liczą lot od jednego salda konta (`lt_sim.sim(bal_fn=...)`, w `gt45` opcja `Kapital_Fn`),
+  iteracja do punktu stałego; raport `ANALIZA/RAPORT_US100_GT_LT_WSPOLNE_KONTO.md`.

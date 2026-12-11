@@ -1,0 +1,12 @@
+Osobno: GT 160 transakcji, wynik 7050 zl, CAGR 12.28 %, DD 4.92 % | LT 35 TP, wynik 1608 zl, DD 1.26 %
+  iteracja 1: najwieksza zmiana salda 177.3201 zl
+  iteracja 2: najwieksza zmiana salda 13.3879 zl
+  iteracja 3: najwieksza zmiana salda 0.3603 zl
+  iteracja 4: najwieksza zmiana salda 0.0036 zl
+WSPOLNE KONTO (GT + LT naraz)      koniec     48874 zl (   +8874), CAGR  15.37 %, MaxDD  5.63 % (2026-07-29), CAGR/DD  2.73
+suma dwoch niezaleznych krzywych   koniec     48658 zl (   +8658), CAGR  15.00 %, MaxDD  5.54 % (2026-07-29), CAGR/DD  2.71
+sam Grid Trader                    koniec     47050 zl (   +7050), CAGR  12.28 %, MaxDD  4.92 % (2026-07-29), CAGR/DD  2.49
+sam Level Trader                   koniec     41608 zl (   +1608), CAGR   2.86 %, MaxDD  1.17 % (2026-03-31), CAGR/DD  2.43
+Wspolne konto: GT 160 transakcji (wynik 7099 zl, hedge -2748 zl), LT 35 TP (wynik 1776 zl, rolowanie -160 zl), max pozycji LT 5
+CSV: /home/user/level-trader/ANALIZA/wykresy/lt_gt_wspolne_konto.csv
+PNG: /home/user/level-trader/ANALIZA/wykresy/lt_gt_wspolne_konto.png

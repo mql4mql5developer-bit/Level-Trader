@@ -98,9 +98,11 @@ def spread(px):
 
 def sim(step, depth=40.0, hedge=False, ema_block=False, start="2010-09-01", end="9999",
         lot=1.0, lev=20.0, tp_up=1, risk_pct=None, risk_dd=45.0, cap0=0.0, equal_lot=False,
-        fill="zawsze", regrid_pct=0.0):
+        fill="zawsze", regrid_pct=0.0, bal_fn=None):
     """fill: kupno rynkowe poziomu nad Ask (Pending_FillCurrent): zawsze | spadek (Market_OnDropOnly) | brak.
-    regrid_pct: siatka idzie za nowym szczytem dopiero o x % (High_RegridPct)."""
+    regrid_pct: siatka idzie za nowym szczytem dopiero o x % (High_RegridPct).
+    bal_fn: wspolne konto kilku EA — funkcja czas -> saldo konta, z ktorego LOT_RISK liczy lot
+    (None = wlasne saldo symulacji). Wynik "curve": (czas, saldo, equity) na zamknieciu kazdej swiecy H1."""
     """hedge: hedge EMA + blokada w rezimie; ema_block: sam filtr EMA (bez hedga)."""
     t, o, h, l, c = H
     n_lv = int(math.ceil(depth / step - 1e-9))
@@ -120,12 +122,12 @@ def sim(step, depth=40.0, hedge=False, ema_block=False, start="2010-09-01", end=
         if equal_lot:
             # ten sam lot na kazdym poziomie, lacznie n_lv x risk_pct % do spadku risk_dd %
             per = sum(lv[j] - max(peak * (1 - risk_dd / 100.0), 0) for j in range(1, n_lv + 1))
-            return max(bal, 0.0) * risk_pct * n_lv / 100.0 / per
+            return max(bal if bal_fn is None else bal_fn(t[k]), 0.0) * risk_pct * n_lv / 100.0 / per
         e = lv[i]; d = peak * (1 - risk_dd / 100.0)
         if d >= e: d = e * (1 - risk_dd / 100.0)
-        return max(bal, 0.0) * risk_pct / 100.0 / (e - d)
+        return max(bal if bal_fn is None else bal_fn(t[k]), 0.0) * risk_pct / 100.0 / (e - d)
     max_lots = 0.0; max_margin = 0.0; max_pos = 0
-    hist = []; roll_cost = 0.0; cur_day = None; first = None
+    hist = []; curve = []; roll_cost = 0.0; cur_day = None; first = None
     use_reg = hedge or ema_block
     last_z = None; mkt_ok = True; was_blk = False; n_mkt = 0
 
@@ -268,6 +270,7 @@ def sim(step, depth=40.0, hedge=False, ema_block=False, start="2010-09-01", end=
         ll = long_lots()
         max_lots = max(max_lots, ll); max_pos = max(max_pos, len(pos))
         max_margin = max(max_margin, (ll + hl) * c[k] / lev)
+        curve.append((ts, bal, bal + float_at(c[k])))
         for px in (l[k], h[k]):
             eq = bal + float_at(px)
             if eq > eq_peak: eq_peak = eq
@@ -282,7 +285,7 @@ def sim(step, depth=40.0, hedge=False, ema_block=False, start="2010-09-01", end=
     return dict(step=step, depth=depth, n=n_lv, profit=eq_end, per_year=eq_end / yrs, yrs=yrs,
                 maxdd=maxdd, maxdd_t=maxdd_t, maxdd_pct=maxdd_pct, maxdd_pct_t=maxdd_pct_t, eq_end=eq_end, first=first, tp_per_year=tp_cnt / yrs, tp=tp_cnt, n_mkt=n_mkt,
                 roll=roll_cost, hedge=hreal, max_lots=max_lots, max_pos=max_pos,
-                max_margin=max_margin, open_end=len(pos), peak=peak, hist=hist)
+                max_margin=max_margin, open_end=len(pos), peak=peak, hist=hist, curve=curve)
 
 
 def max_hist_dd():
