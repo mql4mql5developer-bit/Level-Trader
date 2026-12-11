@@ -39,7 +39,7 @@ Najwyższy depozyt (dźwignia 1:20): oba GT razem 9 177 zł, LT 623 zł.
   obsunięcie (11,3 wobec 10,1 %). Trzy EA składają się w jeden rachunek o większej dźwigni na saldo: każdy zysk
   podnosi loty wszystkich, więc w tym wzrostowym oknie zysk rośnie szybciej niż liniowo — i tak samo rosną straty.
 * **Oba Grid Tradery tracą w tym samym czasie:** najgłębsze obsunięcie wszystkich trzech wariantów GT i konta
-  przypada na 2026-03-26 (spadek US100 z ok. 26 700 do 23 100). Obie strategie grają ten sam indeks na tej samej
+  przypada na 2026-03-26 (spadek US100 z ok. 26 300 pod koniec stycznia do ok. 23 100 pod koniec marca, około −12 %). Obie strategie grają ten sam indeks na tej samej
   siatce stref i tym samym hedgu EMA250, więc ich obsunięcia się dodają: dywersyfikacja między nimi jest mała.
 * **Level Trader ma mały udział** (+1 969 zł): przy kroku 2,5 % rzadko schodzi niżej niż 2–4 poziomy; w marcu 2026
   stoi płasko z otwartymi poziomami, a odbicie po spadku domyka je z zyskiem w kwietniu.
