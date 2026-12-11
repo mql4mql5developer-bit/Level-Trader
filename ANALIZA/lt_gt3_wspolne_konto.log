@@ -1,0 +1,21 @@
+Osobno GT H1 Bounce + BES      185 transakcji, wynik    8068 zl, CAGR  14.00 %, DD  5.35 %
+Osobno GT Renko 0,25 % FTC      65 transakcji, wynik    6217 zl, CAGR  10.86 %, DD  5.95 %
+Osobno Level Trader             35 TP,          wynik    1608 zl
+  iteracja 1: najwieksza zmiana salda 1064.5645 zl
+  iteracja 2: najwieksza zmiana salda 133.4639 zl
+  iteracja 3: najwieksza zmiana salda 178.8559 zl
+  iteracja 4: najwieksza zmiana salda 7.4729 zl
+  iteracja 5: najwieksza zmiana salda 0.0571 zl
+  iteracja 6: najwieksza zmiana salda 0.0002 zl
+WSPOLNE KONTO (3 EA naraz)           koniec     58305 zl (  +18305), CAGR  30.84 %, MaxDD 11.34 % (2026-03-26), CAGR/DD  2.72
+suma trzech niezaleznych krzywych    koniec     55892 zl (  +15892), CAGR  26.95 %, MaxDD 10.07 % (2026-03-26), CAGR/DD  2.68
+sam GT H1 Bounce + BES               koniec     48068 zl (   +8068), CAGR  14.00 %, MaxDD  5.35 % (2026-03-26), CAGR/DD  2.62
+sam GT Renko 0,25 % FTC              koniec     46217 zl (   +6217), CAGR  10.86 %, MaxDD  5.95 % (2026-03-26), CAGR/DD  1.82
+sam Level Trader                     koniec     41608 zl (   +1608), CAGR   2.86 %, MaxDD  1.17 % (2026-03-31), CAGR/DD  2.43
+Na wspolnym koncie:
+  GT H1 Bounce + BES      185 transakcji, wynik    9100 zl (hedge  -2959 zl), max pozycji 7, odrzucone {'pelna': 68694, 'bary': 1900, 'poza': 25, 'ema': 461, 'maxryz': 1210}
+  GT Renko 0,25 % FTC      65 transakcji, wynik    7236 zl (hedge  -3758 zl), max pozycji 2, odrzucone {'pelna': 218, 'bary': 5, 'poza': 1, 'ema': 3, 'maxryz': 5}
+  Level Trader             35 TP,          wynik    1969 zl (rolowanie -179 zl), max poziomow 5
+  max depozyt GT (oba) 9177 zl, LT 623 zl
+CSV: /home/user/level-trader/ANALIZA/wykresy/lt_gt3_wspolne_konto.csv
+PNG: /home/user/level-trader/ANALIZA/wykresy/lt_gt3_wspolne_konto.png
