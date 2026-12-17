@@ -5,7 +5,7 @@ Rozmawiamy po polsku.
 ## Wersjonowanie
 
 - Każda zmiana eksperta to nowa wersja w nowym pliku: `Level_Trader_vNN.mq5` (kopia poprzedniej wersji + zmiany).
-  Starych plików nie nadpisujemy. Ostatnia wersja: **v09**.
+  Starych plików nie nadpisujemy. Ostatnia wersja: **v10**.
 - Historia zmian tylko w `Level_Trader_CHANGELOG.md` (wpis `### vNN`), **nie w komentarzach kodu**. W nagłówku pliku
   `.mq5` jest ogólny opis działania eksperta („JAK DZIAŁA EKSPERT”) — aktualizować go, gdy zmienia się działanie.
 - `#property` (jak Grid Trader): `copyright "https://www.mql5.com/en/users/investingtrek"`,
@@ -40,6 +40,8 @@ Rozmawiamy po polsku.
 - Od v08: zdjęcie EA (REMOVE, CHARTCLOSE, TEMPLATE) usuwa zlecenia (`DeleteOrdersOnRemove`), Alert gdy się nie uda.
 - Od v09: `Market_OnDropOnly` — kupno rynkowe poziomu nad ceną tylko po spadku do strefy, raz po starcie / przeliczeniu
   i po zdjęciu blokady (`g_lastZone`, `g_mktOK`); symulacja `ANALIZA/lt_fill.py` (`fill`, `regrid_pct` w `lt_sim.sim`).
+- Od v10: wynik zrealizowany i krzywa kapitału liczą transakcje po pozycji (`DEAL_POSITION_ID` wejścia z Magic /
+  Hedge_Magic — `EaPositionIds`, `DealOwner`), więc także zamknięcia ręczne, na SL, SO, innym programem.
 - Dziennik: każde `Print` zaczyna się od `SrvTs()` — data i godzina serwera.
 - W środowisku Claude nie ma kompilatora MQL5: kodu nie da się skompilować, trzeba to zaznaczać.
 - Symulator siatki: `ANALIZA/lt_sim.py` (US100 H1, dane z repo Grid-Trader-Piramid-na-Git albo `LT_DANE`), przegląd
