@@ -11,6 +11,18 @@ TP, poziom jest wolny i EA znów stawia na nim zlecenie. Innego wyzwalacza niż 
 
 ---
 
+### v10 (2026-12-17)
+
+- **Wynik zrealizowany EA liczony po pozycjach, nie tylko po magic transakcji.** Do zysku zrealizowanego (panel
+  POZYCJE: „Zrealizowany (longi)”, TP / inne, hedge) i do krzywej kapitału EA wchodzą teraz wszystkie pozycje otwarte
+  przez EA — transakcja wejścia z `Magic` (longi) albo `Hedge_Magic` (hedge) — także gdy zamknięto je inaczej niż
+  przez EA: ręcznie z terminala, na TP / SL ustawionym ręcznie, stop outem albo innym programem (transakcja zamykająca
+  ma wtedy zwykle magic 0 i dotąd była pomijana). Przynależność rozstrzyga `DEAL_POSITION_ID` (`EaPositionIds`,
+  `DealOwner`); transakcje z magic EA bez znanej pozycji wejścia liczą się jak dotąd.
+- Zamknięcia nie na TP (ręczne, SL, SO) trafiają do „zamknięte inaczej”.
+- Do wyniku w panelu doliczana jest też opłata `DEAL_FEE` (jak w krzywej kapitału).
+- Nie kompilowane (brak kompilatora MQL5 w środowisku Claude).
+
 ### v09 (2026-12-08)
 
 - **Kupno rynkowe poziomu tylko po spadku** — nowy input `Market_OnDropOnly` (domyślnie true). Kupno rynkowe
